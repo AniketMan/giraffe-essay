@@ -373,24 +373,23 @@
 }
 
 /* ---- Full bleed chapter image / video ---- */
-.chapter-image {
-  /* Full-bleed breakout from the essay column */
-  width: 100vw;
-  margin-left: calc(-50vw + 50%);
+/* Strategy: position:relative + negative margins equal to the essay-column padding.
+   This avoids the 100vw/calc(-50vw+50%) trick which breaks when body has overflow-x:hidden. */
+.chapter-image-wrap {
   position: relative;
+  /* Pull out of the essay-column padding on both sides */
+  margin-left: calc(-1 * clamp(1rem, 5vw, 2.5rem));
+  margin-right: calc(-1 * clamp(1rem, 5vw, 2.5rem));
   overflow: hidden;
-  /* Prevent horizontal scroll from breakout */
-  max-width: 100vw;
 }
-.chapter-image img,
-.chapter-image video {
+.chapter-image-media {
   width: 100%;
   height: clamp(240px, 50vh, 560px);
   object-fit: cover;
   object-position: center;
   display: block;
 }
-.chapter-image img {
+.chapter-image-kenburns {
   animation: kenburns 14s ease-in-out infinite alternate;
 }
 .chapter-image-caption {

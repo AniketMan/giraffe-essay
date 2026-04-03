@@ -1,8 +1,8 @@
 // =============================================================
 // ChapterImage — Full-bleed cinematic image or video with Ken Burns
 // Design: Dark Cinematic Documentary / Brutalist Editorial
-// Animates in on scroll entry, Ken Burns zoom on images,
-// autoplay muted loop on videos, gradient caption overlay
+// Full-bleed via position:relative + negative left/right margins
+// that exactly mirror the essay-column padding (clamp-based)
 // =============================================================
 
 import { useEffect, useRef, useState } from "react";
@@ -31,7 +31,7 @@ export default function ChapterImage({ src, caption, isVideo = false }: ChapterI
           observer.disconnect();
         }
       },
-      { threshold: 0.1 }
+      { threshold: 0.05 }
     );
     observer.observe(el);
     return () => observer.disconnect();
@@ -40,7 +40,7 @@ export default function ChapterImage({ src, caption, isVideo = false }: ChapterI
   return (
     <div
       ref={ref}
-      className="chapter-image"
+      className="chapter-image-wrap"
       style={{
         opacity: visible ? 1 : 0,
         transition: "opacity 1.4s ease",
@@ -55,21 +55,15 @@ export default function ChapterImage({ src, caption, isVideo = false }: ChapterI
           loop
           playsInline
           preload="metadata"
-          style={{
-            width: "100%",
-            height: "100%",
-            objectFit: "cover",
-            display: "block",
-          }}
+          className="chapter-image-media"
         />
       ) : (
         <img
           src={src}
           alt={caption}
           loading="lazy"
-          style={{
-            animationPlayState: visible ? "running" : "paused",
-          }}
+          className="chapter-image-media chapter-image-kenburns"
+          style={{ animationPlayState: visible ? "running" : "paused" }}
         />
       )}
       <div className="chapter-image-caption">{caption}</div>
