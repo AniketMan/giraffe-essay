@@ -102,7 +102,7 @@ export default function AudioPlayer({ src }: AudioPlayerProps) {
               </svg>
             )}
           </button>
-          <div className="audio-player-track">NARRATED BY JARVIS</div>
+          <div className="audio-player-track">NARRATED BY CLAUDE</div>
           <div className="audio-player-time">
             {formatTime(current)} / {formatTime(duration)}
           </div>
