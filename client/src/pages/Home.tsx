@@ -19,7 +19,7 @@ export default function Home() {
   const [navScrolled, setNavScrolled] = useState(false);
   const [currentChapter, setCurrentChapter] = useState(0);
   const [damageCount, setDamageCount] = useState(0);
-  const [audioSrc] = useState<string | undefined>("https://d2xsxph8kpxj0f.cloudfront.net/310519663350379112/QrZKApLMeiwrRSQU96djxr/giraffe_narration_09a7f473.wav");
+  const [audioSrc] = useState<string | undefined>("https://d2xsxph8kpxj0f.cloudfront.net/310519663350379112/QrZKApLMeiwrRSQU96djxr/giraffe_narration_v2_62c93b69.wav");
   const chapterRefs = useRef<(HTMLElement | null)[]>([]);
   const damageRefs = useRef<Map<number, boolean>>(new Map());
 
@@ -229,15 +229,53 @@ export default function Home() {
               </blockquote>
             )}
 
+            {/* Inline alpha-matted giraffe image — floats beside text */}
+            {chapter.inlineImage && (
+              <div
+                className="reveal"
+                style={{
+                  float: chapter.inlineImage.side === 'right' ? 'right' : 'left',
+                  margin: chapter.inlineImage.side === 'right' ? '0 0 1.5rem 2rem' : '0 2rem 1.5rem 0',
+                  width: 'clamp(140px, 22%, 220px)',
+                  shapeOutside: 'margin-box',
+                }}
+              >
+                <img
+                  src={chapter.inlineImage.src}
+                  alt={chapter.inlineImage.alt}
+                  loading="lazy"
+                  style={{
+                    width: '100%',
+                    height: 'auto',
+                    display: 'block',
+                    filter: 'drop-shadow(0 8px 24px rgba(0,0,0,0.7))',
+                  }}
+                />
+              </div>
+            )}
+
+            {/* Chapter video before */}
+            {chapter.video?.position === "before" && (
+              <ChapterImage src={chapter.video.src} caption={chapter.video.caption} isVideo />
+            )}
+
             {/* Chapter image after */}
             {chapter.image?.position === "after" && (
               <ChapterImage src={chapter.image.src} caption={chapter.image.caption} />
+            )}
+
+            {/* Chapter video after */}
+            {chapter.video?.position === "after" && (
+              <ChapterImage src={chapter.video.src} caption={chapter.video.caption} isVideo />
             )}
 
             {/* Chapter image mid */}
             {chapter.image?.position === "mid" && (
               <ChapterImage src={chapter.image.src} caption={chapter.image.caption} />
             )}
+
+            {/* Clear float after inline image */}
+            {chapter.inlineImage && <div style={{ clear: 'both' }} />}
 
             {/* Damage count indicator */}
             {chapter.hasDamageCount && (
