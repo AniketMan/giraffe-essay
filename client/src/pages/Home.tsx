@@ -191,7 +191,7 @@ export default function Home() {
               ) : (
                 chapter.content.map((para, i) => {
                   // Style numbered list items differently
-                  const isListItem = /^\d+\./.test(para) || para.startsWith("SusanBroPawn") || para.startsWith("SOHGameMode") || para.startsWith("Scene01") || para.startsWith("HeatherAsset") || para.startsWith("BP_Player") || para.startsWith("WITH_") || para.startsWith("State ");
+                  const isListItem = /^\d+\./.test(para) || para.startsWith("LegacyBasePawn") || para.startsWith("SOHGameMode") || para.startsWith("Scene01") || para.startsWith("HeatherAsset") || para.startsWith("BP_Player") || para.startsWith("WITH_") || para.startsWith("State ");
                   if (isListItem) {
                     return (
                       <p
