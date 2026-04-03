@@ -2,6 +2,7 @@
 // AudioPlayer — Floating pill audio player for TTS narration
 // Design: Dark Cinematic Documentary / Brutalist Editorial
 // Shows when audio src is available; gracefully hidden otherwise
+// Uses CSS .visible class for slide-up entrance animation
 // =============================================================
 
 import { useEffect, useRef, useState } from "react";
@@ -80,50 +81,48 @@ export default function AudioPlayer({ src }: AudioPlayerProps) {
     <>
       <audio ref={audioRef} src={src} preload="metadata" />
       <div
-        className="audio-player"
-        style={{
-          opacity: visible ? 1 : 0,
-          transform: visible ? "translateX(-50%) translateY(0)" : "translateX(-50%) translateY(12px)",
-          transition: "opacity 0.4s ease, transform 0.4s ease",
-          pointerEvents: visible ? "auto" : "none",
-        }}
+        className={`audio-player${visible ? " visible" : ""}`}
+        style={{ pointerEvents: visible ? "auto" : "none" }}
       >
-        <button
-          className="audio-player-btn"
-          onClick={toggle}
-          aria-label={playing ? "Pause narration" : "Play narration"}
-        >
-          {playing ? (
-            <svg width="10" height="12" viewBox="0 0 10 12" fill="currentColor">
-              <rect x="0" y="0" width="3.5" height="12" rx="1" />
-              <rect x="6.5" y="0" width="3.5" height="12" rx="1" />
-            </svg>
-          ) : (
-            <svg width="10" height="12" viewBox="0 0 10 12" fill="currentColor">
-              <path d="M0 0 L10 6 L0 12 Z" />
-            </svg>
-          )}
-        </button>
-        <div style={{ flex: 1, minWidth: 0 }}>
-          <div className="audio-player-track">NARRATED BY JARVIS</div>
-          <div
-            className="audio-progress"
-            onClick={seek}
-            role="slider"
-            aria-label="Audio progress"
-            aria-valuenow={Math.round(progress * 100)}
-            aria-valuemin={0}
-            aria-valuemax={100}
-            style={{ marginTop: "4px", cursor: "pointer" }}
+        {/* Top row: button + track label + time */}
+        <div className="audio-player-row">
+          <button
+            className="audio-player-btn"
+            onClick={toggle}
+            aria-label={playing ? "Pause narration" : "Play narration"}
           >
-            <div
-              className="audio-progress-fill"
-              style={{ width: `${progress * 100}%` }}
-            />
+            {playing ? (
+              <svg width="10" height="12" viewBox="0 0 10 12" fill="currentColor">
+                <rect x="0" y="0" width="3.5" height="12" rx="1" />
+                <rect x="6.5" y="0" width="3.5" height="12" rx="1" />
+              </svg>
+            ) : (
+              <svg width="10" height="12" viewBox="0 0 10 12" fill="currentColor">
+                <path d="M0 0 L10 6 L0 12 Z" />
+              </svg>
+            )}
+          </button>
+          <div className="audio-player-track">NARRATED BY JARVIS</div>
+          <div className="audio-player-time">
+            {formatTime(current)} / {formatTime(duration)}
           </div>
         </div>
-        <div className="audio-player-time">
-          {formatTime(current)} / {formatTime(duration)}
+
+        {/* Progress bar row */}
+        <div
+          className="audio-progress"
+          onClick={seek}
+          role="slider"
+          aria-label="Audio progress"
+          aria-valuenow={Math.round(progress * 100)}
+          aria-valuemin={0}
+          aria-valuemax={100}
+          style={{ cursor: "pointer" }}
+        >
+          <div
+            className="audio-progress-fill"
+            style={{ width: `${progress * 100}%` }}
+          />
         </div>
       </div>
     </>

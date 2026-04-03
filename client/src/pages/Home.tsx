@@ -114,7 +114,7 @@ export default function Home() {
       </section>
 
       {/* Main content */}
-      <main style={{ maxWidth: "780px", margin: "0 auto", padding: "0 2rem 8rem" }}>
+      <main className="essay-column">
 
         {/* Intro ASCII art */}
         <div style={{ margin: "4rem 0 2rem" }}>
@@ -231,25 +231,11 @@ export default function Home() {
 
             {/* Inline alpha-matted giraffe image — floats beside text */}
             {chapter.inlineImage && (
-              <div
-                className="reveal"
-                style={{
-                  float: chapter.inlineImage.side === 'right' ? 'right' : 'left',
-                  margin: chapter.inlineImage.side === 'right' ? '0 0 1.5rem 2rem' : '0 2rem 1.5rem 0',
-                  width: 'clamp(140px, 22%, 220px)',
-                  shapeOutside: 'margin-box',
-                }}
-              >
+              <div className={`inline-float reveal${chapter.inlineImage.side === 'left' ? ' left' : ''}`}>
                 <img
                   src={chapter.inlineImage.src}
                   alt={chapter.inlineImage.alt}
                   loading="lazy"
-                  style={{
-                    width: '100%',
-                    height: 'auto',
-                    display: 'block',
-                    filter: 'drop-shadow(0 8px 24px rgba(0,0,0,0.7))',
-                  }}
                 />
               </div>
             )}
@@ -315,7 +301,7 @@ export default function Home() {
           className="reveal"
           style={{
             textAlign: "center",
-            padding: "4rem 2rem",
+            padding: "clamp(2rem, 6vw, 4rem) 0",
             borderTop: "1px solid var(--gold)",
             borderBottom: "1px solid var(--gold)",
           }}

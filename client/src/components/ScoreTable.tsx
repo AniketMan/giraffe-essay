@@ -38,7 +38,7 @@ export default function ScoreTable() {
   }, [started, visibleRows]);
 
   return (
-    <div ref={ref} style={{ overflowX: "auto", margin: "2rem 0" }}>
+    <div ref={ref} className="score-table-wrap">
       <table className="score-table">
         <thead>
           <tr>
